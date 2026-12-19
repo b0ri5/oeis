@@ -20,7 +20,7 @@ jobs:
   check-buildifier:
     docker:
       # See https://circleci.com/developer/images/image/cimg/go for a list of images
-      - image: cimg/go:1.26.1@sha256:ff658f9c1be3f51e1f4119b6fff3d874752f02173b8b2225c138afa1181d140e
+      - image: cimg/go:1.27.5@sha256:567eb7c44040a809b7e9bea832d147ae89c15d864ea8ef17584a6258a2084890
     steps:
       - checkout
       - run: go install github.com/bazelbuild/buildtools/buildifier@latest
@@ -31,7 +31,7 @@ jobs:
   check-python:
     docker:
       # See https://circleci.com/developer/images/image/cimg/python for a list of images
-      - image: cimg/python:3.14.3@sha256:9c3c2d15f4504f37bd6550fc5b8e9440ff9d35c0f7377f867619f75ad7a48930
+      - image: cimg/python:3.15.3@sha256:38d547050b6093e141f17658b918639618a5cf9c9131a83e9eccb91aa1ddbd3a
     steps:
       - checkout
       - run: pip install -r requirements_lock.txt
@@ -42,7 +42,7 @@ jobs:
   check-yapf:
     docker:
       # See https://circleci.com/developer/images/image/cimg/python for a list of images
-      - image: cimg/python:3.14.3@sha256:9c3c2d15f4504f37bd6550fc5b8e9440ff9d35c0f7377f867619f75ad7a48930
+      - image: cimg/python:3.15.3@sha256:38d547050b6093e141f17658b918639618a5cf9c9131a83e9eccb91aa1ddbd3a
     steps:
       - checkout
       - run: pip install yapf
